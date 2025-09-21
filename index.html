@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Message to Phoenix</title>
+<style>
+:root{
+--bg:#0b0f14;
+--card:#0f1720;
+--accent:#ff6b6b;
+--muted:#9aa4b2;
+--glass: rgba(255,255,255,0.03);
+font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+html,body{height:100%;margin:0}
+body{
+display:flex;align-items:center;justify-content:center;
+background:radial-gradient(1200px 600px at 10% 10%, rgba(255,107,107,0.06), transparent),
+radial-gradient(1000px 500px at 90% 90%, rgba(99,102,241,0.04), transparent),
+var(--bg);
+color:#e6eef6;
+}
+.card{
+width:min(880px,92%);
+padding:36px;border-radius:16px;background:linear-gradient(180deg,var(--card),rgba(255,255,255,0.02));
+box-shadow: 0 8px 30px rgba(2,6,23,0.6);backdrop-filter: blur(8px);
+border:1px solid rgba(255,255,255,0.03);
+}
+.byline{
+text-align:right;font-weight:700;letter-spacing:2px;color:var(--muted);font-size:13px;
+}
+h1{
+margin:14px 0 6px;font-size:44px;line-height:1.02;letter-spacing:-1px;color:var(--accent);
+text-shadow:0 6px 30px rgba(255,107,107,0.08);
+}
+p.main{
+margin:8px 0 18px;font-size:20px;line-height:1.45;color:#e9f3ff;background:linear-gradient(90deg,rgba(255,255,255,0.02),transparent);
+padding:18px;border-radius:10px;border:1px solid rgba(255,255,255,0.02);
+font-weight:600;text-transform:uppercase;
+}
+.note{
+font-size:13px;color:var(--muted);margin-top:6px;
+}
+.controls{display:flex;gap:8px;margin-top:18px;}
+button{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);padding:8px 12px;border-radius:8px;cursor:pointer}
+button:hover{border-color:rgba(255,255,255,0.12);color:#fff}
+.danger{border-color:rgba(255,107,107,0.22);}
+footer{margin-top:18px;font-size:12px;color:var(--muted);}
+@media (max-width:520px){h1{font-size:28px}p.main{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="card" role="main">
+<div class="byline">BY BEGULA</div>
+<h1>Message for Phoenix</h1>
+<p class="main">PHOENIX STOP BEING MEAN IM JUST A KIDDO AHHHH ok ?</p>
+<div class="note">You can copy, share, or print this page. Want a different color, font, or animation?</div>
+<div class="controls">
+<button id="copyBtn">Copy message text</button>
+<button id="downloadBtn">Download HTML</button>
+<button class="danger" id="bigBtn">Make it bigger</button>
+</div>
+<footer>Made with ❤️ — begula</footer>
+</div>
+
+
+<script>
+const copyBtn = document.getElementById('copyBtn');
+const downloadBtn = document.getElementById('downloadBtn');
+const bigBtn = document.getElementById('bigBtn');
+copyBtn.addEventListener('click', ()=>{
+const text = document.querySelector('.main').innerText;
+navigator.clipboard.writeText(text).then(()=>{copyBtn.innerText='Copied!'; setTimeout(()=>copyBtn.innerText='Copy message text',1200)});
+});
+downloadBtn.addEventListener('click', ()=>{
+const blob = new Blob([document.documentElement.outerHTML], {type:'text/html'});
+const url = URL.createObjectURL(blob);
+const a = document.createElement('a'); a.href = url; a.download = 'phoenix_message.html'; a.click(); URL.revokeObjectURL(url);
+});
+bigBtn.addEventListener('click', ()=>{
+const p = document.querySelector('.main'); p.style.fontSize = (parseFloat(getComputedStyle(p).fontSize) + 6) + 'px';
+});
+</script>
+</body>
+</html>
